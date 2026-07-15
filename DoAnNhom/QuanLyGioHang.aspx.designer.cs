@@ -69,6 +69,15 @@ namespace DoAnNhom
         protected global::System.Web.UI.WebControls.DropDownList ddlTrangThai;
 
         /// <summary>
+        /// btnThem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnThem;
+
+        /// <summary>
         /// btnCapNhat control.
         /// </summary>
         /// <remarks>
@@ -76,15 +85,6 @@ namespace DoAnNhom
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCapNhat;
-
-        /// <summary>
-        /// btnChiTiet control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnChiTiet;
 
         /// <summary>
         /// btnXoa control.

@@ -89,16 +89,17 @@
                 </div>
                 
                 <div class="btn-group">
-                    <asp:Button ID="btnThem" runat="server" Text="Thêm" CssClass="btn btn-add" />
-                    <asp:Button ID="btnSua" runat="server" Text="Cập nhật" CssClass="btn btn-edit" />
-                    <asp:Button ID="btnXoa" runat="server" Text="Xóa" CssClass="btn btn-delete" OnClientClick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?');" />
-                    <asp:Button ID="btnLamMoi" runat="server" Text="Làm mới" CssClass="btn btn-clear" />
+                    <asp:Button ID="btnThem" runat="server" Text="Thêm" CssClass="btn btn-add" OnClick="btnThem_Click" />
+                    <asp:Button ID="btnSua" runat="server" Text="Cập nhật" CssClass="btn btn-edit" OnClick="btnSua_Click" />
+                    <asp:Button ID="btnXoa" runat="server" Text="Xóa" CssClass="btn btn-delete" OnClientClick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?');" OnClick="btnXoa_Click" />
+                    <asp:Button ID="btnLamMoi" runat="server" Text="Làm mới" CssClass="btn btn-clear" OnClick="btnLamMoi_Click" />
                 </div>
             </div>
 
             <div class="grid-panel">
                 <h3>Danh Sách Người Dùng</h3>
-                <asp:GridView ID="gvNguoiDung" runat="server" AutoGenerateColumns="False" Width="100%" GridLines="None">
+                <asp:GridView ID="gvNguoiDung" runat="server" AutoGenerateColumns="False" Width="100%" GridLines="None" 
+                    DataKeyNames="MaND" OnSelectedIndexChanged="gvNguoiDung_SelectedIndexChanged">
                     <Columns>
                         <asp:BoundField DataField="MaND" HeaderText="Mã ND" />
                         <asp:BoundField DataField="Username" HeaderText="Tên Đăng Nhập" />

@@ -90,11 +90,13 @@
             <div class="form-group">
                 <label>Tên đăng nhập:</label>
                 <asp:TextBox ID="txtUsername" runat="server" CssClass="form-control" placeholder="Nhập tài khoản..."></asp:TextBox>
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ControlToValidate="txtUsername" ErrorMessage="Vui lòng nhập tên đăng nhập!" Display="None"></asp:RequiredFieldValidator>
             </div>
             
             <div class="form-group">
                 <label>Mật khẩu:</label>
                 <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password" placeholder="Nhập mật khẩu..."></asp:TextBox>
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ControlToValidate="txtPassword" ErrorMessage="Vui lòng nhập mật khẩu!" Display="None"></asp:RequiredFieldValidator>
             </div>
             
             <asp:Button ID="btnLogin" runat="server" Text="Đăng nhập" CssClass="btn-submit" OnClick="btnLogin_Click" />
@@ -105,7 +107,8 @@
                 <asp:HyperLink ID="hlRegister" runat="server" NavigateUrl="DangKy.aspx">Đăng ký ngay</asp:HyperLink>
             </div>
 
-            <asp:Label ID="lblMessage" runat="server" CssClass="error-msg"></asp:Label>
+            <asp:Label ID="Label1" runat="server" CssClass="error-msg"></asp:Label>
+            <asp:ValidationSummary ID="ValidationSummary1" runat="server" CssClass="error-msg" HeaderText="Vui lòng kiểm tra lại:" />
         </div>
     </form>
 </body>

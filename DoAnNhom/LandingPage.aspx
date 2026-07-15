@@ -45,7 +45,20 @@
         .book-author { font-size: 14px; color: #777; margin-bottom: 10px; }
         .book-price { font-size: 18px; color: #d9534f; font-weight: bold; margin-bottom: 10px; }
         .book-desc { font-size: 13px; color: #555; text-align: justify; margin-bottom: 15px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        .btn-buy { background: #28a745; color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; }
+        .btn-buy { 
+            background: #28a745; 
+            color: white; 
+            border: none; 
+            padding: 10px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: bold; 
+            display: block; 
+            box-sizing: border-box; 
+            text-align: center;
+            text-decoration: none; 
+          }
         .btn-buy:hover { background: #218838; }
 
         .modal-overlay { 
@@ -84,8 +97,7 @@
         <div class="header">
             <h2>📚 Nhà Sách Trực Tuyến</h2>
             <div>
-                <a href="#" onclick="moGioHang()">🛒 Giỏ Hàng (2)</a>
-                <a href="DangNhap.aspx">Đăng </a><strong>Xuất</strong>&nbsp;
+                <a href="#" onclick="moGioHang()">🛒 Giỏ Hàng </a>&nbsp;<a href="DangNhap.aspx">Đăng Xuất </a>&nbsp;
             </div>
         </div>
 
@@ -109,15 +121,18 @@
 
             <div class="main-content">
                 <div class="book-grid">
-                    <asp:Repeater ID="rptBooks" runat="server">
+                    <asp:Repeater ID="rptBooks" runat="server" OnItemCommand="rptBooks_ItemCommand">
                         <ItemTemplate>
                             <div class="book-card">
-                                <img src='<%# Eval("HinhAnh") %>' alt="Bìa sách" onerror="this.src='https://via.placeholder.com/150x250?text=No+Cover'" />
+                                <img src='<%# ResolveUrl("~/images/" + Eval("HinhAnh")) %>' alt="Bìa sách"  />
                                 <div class="book-title"><%# Eval("TenSach") %></div>
                                 <div class="book-author">Tác giả: <%# Eval("TacGia") %></div>
                                 <div class="book-price"><%# Eval("GiaTien", "{0:N0}") %> VNĐ</div>
                                 <div class="book-desc"><%# Eval("MoTa") %></div>
-                                <button type="button" class="btn-buy">Thêm vào giỏ</button>
+                                <asp:LinkButton ID="btnAddToCart" runat="server" CssClass="btn-buy" 
+                                    CommandName="ThemGio" CommandArgument='<%# Eval("MaSach") %>'>
+                                    Thêm vào giỏ
+                                </asp:LinkButton>                            
                             </div>
                         </ItemTemplate>
                     </asp:Repeater>
@@ -128,28 +143,28 @@
         </div>
 
         <div id="cartModal" class="modal-overlay">
-            <div class="cart-modal">
-                <h3>Giỏ Hàng Của Bạn</h3>
-                
+    <div class="cart-modal">
+        <h3>Giỏ Hàng Của Bạn</h3>        
+        <asp:Repeater ID="rptCart" runat="server">
+            <ItemTemplate>
                 <div class="cart-item">
-                    <span class="cart-item-info">Đắc Nhân Tâm (x1)</span>
-                    <span class="cart-item-price">80,000 VNĐ</span>
+                    <span class="cart-item-info"><%# Eval("TenSach") %> (x<%# Eval("SoLuong") %>)</span>
+                    <span class="cart-item-price"><%# Eval("ThanhTien", "{0:N0}") %> VNĐ</span>
                 </div>
-                <div class="cart-item">
-                    <span class="cart-item-info">Nhà Giả Kim (x1)</span>
-                    <span class="cart-item-price">65,000 VNĐ</span>
-                </div>
-                
-                <div class="cart-total">
-                    Tổng thanh toán: 145,000 VNĐ
-                </div>
-                
-                <div class="cart-actions">
-                    <button type="button" class="btn-close" onclick="dongGioHang()">Đóng</button>
-                    <button type="button" class="btn-checkout" onclick="xuLyThanhToan()">Thanh toán</button>
-                </div>
-            </div>
+            </ItemTemplate>
+        </asp:Repeater>
+        
+        <div class="cart-total">
+            Tổng thanh toán: <asp:Label ID="lblTotal" runat="server" Text="0"></asp:Label> VNĐ
         </div>
+        
+        <div class="cart-actions">
+            <button type="button" class="btn-close" onclick="dongGioHang()">Đóng</button>
+        <asp:Button ID="btnCheckout" runat="server" Text="Thanh toán" CssClass="btn-checkout" OnClick="btnCheckout_Click" />        
+
+        </div>
+    </div>
+</div>
     </form>
 
     <script>

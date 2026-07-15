@@ -67,6 +67,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="App_Data\DBSach.mdf" />
+    <Content Include="App_Data\DBSach_log.ldf">
+      <DependentUpon>DBSach.mdf</DependentUpon>
+    </Content>
     <Content Include="DangKy.aspx" />
     <Content Include="DangNhap.aspx" />
     <Content Include="Global.asax" />
@@ -101,6 +105,7 @@
     <Compile Include="LandingPage.aspx.designer.cs">
       <DependentUpon>LandingPage.aspx</DependentUpon>
     </Compile>
+    <Compile Include="LopKetNoi.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="QuanLyGioHang.aspx.cs">
       <DependentUpon>QuanLyGioHang.aspx</DependentUpon>
@@ -134,7 +139,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\" />
     <Folder Include="Models\" />
   </ItemGroup>
   <PropertyGroup>
